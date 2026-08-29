@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import imgFactory from '../../Image/old factory (1).webp';
+import imgSunsetTasting from '../../Image/varieties-of-tea-and-sugar-arrangement-2026-01-08-06-31-11-utc.webp';
+import imgStay from '../../Image/estate overview.webp';
+import imgOutdoorWalk from '../../Image/woman-smiling-while-harvesting-tea-leaves-in-field-2026-03-18-09-35-35-utc.webp';
+import imgTastingMaster from '../../Image/wooden-spoons-filled-with-tea-and-leaves-2026-01-11-11-05-22-utc.webp';
+import imgPhotography from '../../Image/ella-sri-lanka-jan-17-2017-selective-focus-of-2026-01-06-00-38-13-utc.webp';
 
 const experiences = [
-  { cat: 'tour', img: '#1B3A2D', imgLabel: 'Factory Interior', tag: 'Tour · 2.5 hours', title: 'The Factory Masterclass', desc: 'Step inside our restored Victorian factory and witness every stage of orthodox black tea production, from freshly-plucked leaf to finished grade.', meta: ['⏱ 2.5 hours', '👥 Up to 15', '💰 LKR 4,500'] },
-  { cat: 'tasting', img: '#2D5A3D', imgLabel: 'Tea Tasting Setup', tag: 'Tasting · 1.5 hours', title: 'Sunset Tea Tasting', desc: 'Guided by our resident tea sommelier, explore five premium Ceylon grades and learn to identify the citrus, honey, and floral profiles of Nuwara Eliya.', meta: ['⏱ 1.5 hours', '👥 Up to 8', '💰 LKR 3,200'] },
-  { cat: 'stay', img: '#3D6B4F', imgLabel: 'Bungalow View', tag: 'Accommodation · Overnight', title: "The Planter's Bungalow", desc: 'Six heritage suites in a restored 19th-century colonial retreat. Rates include high tea, an estate walk, and a full Ceylon breakfast each morning.', meta: ['⏱ Overnight', '👥 Up to 12', '💰 USD 185/night'] },
-  { cat: 'outdoor', img: '#4A7A5C', imgLabel: 'Estate Walk Trail', tag: 'Outdoor · 3 hours', title: 'Estate Walk & Plucking', desc: 'Walk the tea rows at sunrise, learn the "two leaves and a bud" plucking method from our experienced pickers, and carry your harvest to the factory.', meta: ['⏱ 3 hours', '👥 Up to 20', '💰 LKR 5,000'] },
-  { cat: 'tasting', img: '#2D5A3D', imgLabel: 'Tasting Masterclass', tag: 'Masterclass · 3 hours', title: 'Tea Sommelier Masterclass', desc: 'A deep-dive into the science and art of tea evaluation. Learn grading, cupping technique, and blending theory from a certified Colombo Tea Trader.', meta: ['⏱ 3 hours', '👥 Up to 10', '💰 LKR 7,500'] },
-  { cat: 'outdoor', img: '#1B3A2D', imgLabel: 'Photography Landscape', tag: 'Outdoor · 4 hours', title: 'Photography Trail', desc: 'Led by a local landscape photographer, capture the mist-covered valleys, factory steam, and golden-hour pickers across six iconic viewpoints on the estate.', meta: ['⏱ 4 hours', '👥 Up to 8', '💰 LKR 6,000'] },
+  { cat: 'tour', img: imgFactory.src, imgLabel: 'Factory Interior', tag: 'Tour · 2.5 hours', title: 'The Factory Masterclass', desc: 'Step inside our restored Victorian factory and witness every stage of orthodox black tea production, from freshly-plucked leaf to finished grade.', meta: ['⏱ 2.5 hours', '👥 Up to 15', '💰 LKR 4,500'] },
+  { cat: 'tasting', img: imgSunsetTasting.src, imgLabel: 'Tea Tasting Setup', tag: 'Tasting · 1.5 hours', title: 'Sunset Tea Tasting', desc: 'Guided by our resident tea sommelier, explore five premium Ceylon grades and learn to identify the citrus, honey, and floral profiles of Nuwara Eliya.', meta: ['⏱ 1.5 hours', '👥 Up to 8', '💰 LKR 3,200'] },
+  { cat: 'stay', img: imgStay.src, imgLabel: 'Bungalow View', tag: 'Accommodation · Overnight', title: "The Planter's Bungalow", desc: 'Six heritage suites in a restored 19th-century colonial retreat. Rates include high tea, an estate walk, and a full Ceylon breakfast each morning.', meta: ['⏱ Overnight', '👥 Up to 12', '💰 USD 185/night'] },
+  { cat: 'outdoor', img: imgOutdoorWalk.src, imgLabel: 'Estate Walk Trail', tag: 'Outdoor · 3 hours', title: 'Estate Walk & Plucking', desc: 'Walk the tea rows at sunrise, learn the "two leaves and a bud" plucking method from our experienced pickers, and carry your harvest to the factory.', meta: ['⏱ 3 hours', '👥 Up to 20', '💰 LKR 5,000'] },
+  { cat: 'tasting', img: imgTastingMaster.src, imgLabel: 'Tasting Masterclass', tag: 'Masterclass · 3 hours', title: 'Tea Sommelier Masterclass', desc: 'A deep-dive into the science and art of tea evaluation. Learn grading, cupping technique, and blending theory from a certified Colombo Tea Trader.', meta: ['⏱ 3 hours', '👥 Up to 10', '💰 LKR 7,500'] },
+  { cat: 'outdoor', img: imgPhotography.src, imgLabel: 'Photography Landscape', tag: 'Outdoor · 4 hours', title: 'Photography Trail', desc: 'Led by a local landscape photographer, capture the mist-covered valleys, factory steam, and golden-hour pickers across six iconic viewpoints on the estate.', meta: ['⏱ 4 hours', '👥 Up to 8', '💰 LKR 6,000'] },
 ];
 ---
 <BaseLayout title="Experiences · Emerald Heights" current="experiences">
@@ -24,7 +30,7 @@ const experiences = [
     <div class="three-col" id="expGrid">
       {experiences.map((e) => (
         <div class="exp-page-card" data-cat={e.cat}>
-          <div class="exp-page-img" style={`background:${e.img}`}><span>{e.imgLabel}</span></div>
+          <div class="exp-page-img" style={`background: url('${e.img}') center/cover`}><span>{e.imgLabel}</span></div>
           <div class="exp-page-body">
             <div class="tag" style="margin-bottom:10px">{e.tag}</div>
             <div class="exp-page-title">{e.title}</div>

@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import imgHistory from '../../Image/old factory (1).webp';
+import imgTasting from '../../Image/varieties-of-tea-and-sugar-arrangement-2026-01-08-06-31-11-utc.webp';
+import imgEstate from '../../Image/estate overview.webp';
+import imgSustain from '../../Image/sunlight-green-tea-tree-plant-camellia-sinensis-in-2026-04-01-06-21-03-utc.webp';
+import imgCommunity from '../../Image/woman-smiling-while-harvesting-tea-leaves-in-field-2026-03-18-09-35-35-utc.webp';
+import imgTrain from '../../Image/ella-sri-lanka-jan-17-2017-selective-focus-of-2026-01-06-00-38-13-utc.webp';
 
 const posts = [
-  { img: '#1B3A2D', imgLabel: 'Tea History', cat: 'History', title: "How Ceylon Tea Conquered the World's Tea Trade", excerpt: "From James Taylor's first planting in 1867 to 300 million kg exported annually — the remarkable story of how one island reshaped global tea culture.", meta: 'June 2026 · 8 min read' },
-  { img: '#2D5A3D', imgLabel: 'Tasting Guide', cat: 'Tasting Guide', title: 'The Five Grades of Ceylon Black Tea Explained', excerpt: "Orange Pekoe, BOP, Flowery — decode the terminology of orthodox Ceylon tea grading and understand what's actually in your cup.", meta: 'May 2026 · 6 min read' },
-  { img: '#3D6B4F', imgLabel: 'Estate Guide', cat: 'Travel', title: 'The Best Tea Estates to Visit in Sri Lanka in 2026', excerpt: 'A curated guide to six estates across the Hill Country — with honest advice on what to expect, best times to visit, and how to book.', meta: 'April 2026 · 10 min read' },
-  { img: '#4A7A5C', imgLabel: 'Sustainability', cat: 'Sustainability', title: 'Why Organic Certification Changed How We Farm', excerpt: 'In 2019, we made the decision to remove all synthetic inputs from Emerald Heights. This is what happened — to the soil, the flavour, and the workers.', meta: 'March 2026 · 7 min read' },
-  { img: '#2D5A3D', imgLabel: 'Culture', cat: 'History', title: 'The Tamil Estate Community: A Cultural Heritage', excerpt: 'The Tamil tea-plucking community has shaped the hills and culture of the Sri Lankan Highlands since the 1820s. Their heritage deserves to be told properly.', meta: 'February 2026 · 9 min read' },
-  { img: '#1B3A2D', imgLabel: 'Train Journey', cat: 'Travel', title: 'The Kandy–Ella Train: A Complete 2026 Guide', excerpt: 'Booking tips, best seat advice, what to pack, and every viewpoint between Kandy and Ella on what many consider the most scenic train route in Asia.', meta: 'January 2026 · 12 min read' },
+  { img: imgHistory.src, imgLabel: 'Tea History', cat: 'History', title: "How Ceylon Tea Conquered the World's Tea Trade", excerpt: "From James Taylor's first planting in 1867 to 300 million kg exported annually — the remarkable story of how one island reshaped global tea culture.", meta: 'June 2026 · 8 min read' },
+  { img: imgTasting.src, imgLabel: 'Tasting Guide', cat: 'Tasting Guide', title: 'The Five Grades of Ceylon Black Tea Explained', excerpt: "Orange Pekoe, BOP, Flowery — decode the terminology of orthodox Ceylon tea grading and understand what's actually in your cup.", meta: 'May 2026 · 6 min read' },
+  { img: imgEstate.src, imgLabel: 'Estate Guide', cat: 'Travel', title: 'The Best Tea Estates to Visit in Sri Lanka in 2026', excerpt: 'A curated guide to six estates across the Hill Country — with honest advice on what to expect, best times to visit, and how to book.', meta: 'April 2026 · 10 min read' },
+  { img: imgSustain.src, imgLabel: 'Sustainability', cat: 'Sustainability', title: 'Why Organic Certification Changed How We Farm', excerpt: 'In 2019, we made the decision to remove all synthetic inputs from Emerald Heights. This is what happened — to the soil, the flavour, and the workers.', meta: 'March 2026 · 7 min read' },
+  { img: imgCommunity.src, imgLabel: 'Culture', cat: 'History', title: 'The Tamil Estate Community: A Cultural Heritage', excerpt: 'The Tamil tea-plucking community has shaped the hills and culture of the Sri Lankan Highlands since the 1820s. Their heritage deserves to be told properly.', meta: 'February 2026 · 9 min read' },
+  { img: imgTrain.src, imgLabel: 'Train Journey', cat: 'Travel', title: 'The Kandy–Ella Train: A Complete 2026 Guide', excerpt: 'Booking tips, best seat advice, what to pack, and every viewpoint between Kandy and Ella on what many consider the most scenic train route in Asia.', meta: 'January 2026 · 12 min read' },
 ];
 ---
 <BaseLayout title="Blog & Resources · Emerald Heights" current="blog">
@@ -34,7 +40,7 @@ const posts = [
     <div class="three-col">
       {posts.map((p) => (
         <div class="blog-card">
-          <div class="blog-img" style={`background:${p.img}`}><span class="img-label">{p.imgLabel}</span></div>
+          <div class="blog-img" style={`background: url('${p.img}') center/cover`}><span class="img-label">{p.imgLabel}</span></div>
           <div class="blog-body">
             <div class="blog-cat">{p.cat}</div>
             <div class="blog-title">{p.title}</div>

@@ -6,29 +6,70 @@ type Msg = { type: 'error' | 'success'; text: string } | null;
 /**
  * ContactForm — an INTERACTIVE ISLAND (form validation = an "INP target").
  *
- * Unlike the delegation islands above, this one OWNS its markup and state,
- * because the form is genuinely stateful (validation + feedback). It is the
- * clearest textbook example of an island: an isolated interactive region
- * hydrated on the page while everything around it stays static HTML.
+ * This form now submits data to the specified email using formsubmit.co
  */
 export default function ContactForm() {
   const [fname, setFname] = useState('');
   const [lname, setLname] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [estate, setEstate] = useState('Emerald Heights (Nuwara Eliya)');
   const [guests, setGuests] = useState('');
   const [exp, setExp] = useState('');
   const [date, setDate] = useState('');
+  const [message, setMessage] = useState('');
   const [msg, setMsg] = useState<Msg>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const submit = () => {
+  const submit = async () => {
     if (!fname.trim() || !email.trim() || !guests || !exp || !date) {
       setMsg({ type: 'error', text: '⚠ Please fill in all required fields (marked with *).' });
       return;
     }
-    setMsg({
-      type: 'success',
-      text: `✓ Thank you, ${fname}! Your enquiry has been received. We will respond within 24 hours.`,
-    });
+    
+    setIsSubmitting(true);
+    setMsg(null);
+    
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/praveenmnaujaya5@gmail.com", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify({
+            Name: `${fname} ${lname}`,
+            Email: email,
+            Phone: phone || 'Not provided',
+            Estate: estate,
+            Guests: guests,
+            Experience: exp,
+            Date: date,
+            Message: message || 'No message provided'
+        })
+      });
+
+      if (response.ok) {
+        setMsg({
+          type: 'success',
+          text: `✓ Thank you, ${fname}! Your enquiry has been received. We will respond within 24 hours.`,
+        });
+        // Clear form
+        setFname('');
+        setLname('');
+        setEmail('');
+        setPhone('');
+        setGuests('');
+        setExp('');
+        setDate('');
+        setMessage('');
+      } else {
+        setMsg({ type: 'error', text: '⚠ There was a problem sending your enquiry. Please try again later.' });
+      }
+    } catch (error) {
+      setMsg({ type: 'error', text: '⚠ Network error. Please check your connection and try again.' });
+    }
+    setIsSubmitting(false);
   };
 
   const errStyle = {
@@ -61,13 +102,13 @@ export default function ContactForm() {
         </div>
         <div class="form-row">
           <label>Phone Number</label>
-          <input type="tel" placeholder="+94 77 000 0000" />
+          <input type="tel" placeholder="+94 77 000 0000" value={phone} onInput={(e) => setPhone((e.target as HTMLInputElement).value)} />
         </div>
       </div>
       <div class="form-2">
         <div class="form-row">
           <label>Preferred Estate</label>
-          <select>
+          <select value={estate} onChange={(e) => setEstate((e.target as HTMLSelectElement).value)}>
             <option>Emerald Heights (Nuwara Eliya)</option>
             <option>Ella Valley Estate</option>
             <option>Dambatenne Highlands</option>
@@ -105,10 +146,10 @@ export default function ContactForm() {
       </div>
       <div class="form-row">
         <label>Your Message</label>
-        <textarea placeholder="Tell us about your ideal experience, any special requirements, or questions you have..."></textarea>
+        <textarea placeholder="Tell us about your ideal experience, any special requirements, or questions you have..." value={message} onInput={(e) => setMessage((e.target as HTMLTextAreaElement).value)}></textarea>
       </div>
-      <button class="btn-gold" style={{ width: '100%', padding: '14px', fontSize: '13px' }} onClick={submit}>
-        Submit Booking Enquiry →
+      <button class="btn-gold" style={{ width: '100%', padding: '14px', fontSize: '13px', opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }} onClick={submit} disabled={isSubmitting}>
+        {isSubmitting ? 'Sending Enquiry...' : 'Submit Booking Enquiry →'}
       </button>
       {msg && (
         <div

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import imgEmerald from '../../Image/tea-leaves-storage-on-the-plantation-sri-lanka-2026-01-06-10-45-16-utc.webp';
+import imgElla from '../../Image/ella-sri-lanka-jan-17-2017-selective-focus-of-2026-01-06-00-38-13-utc.webp';
 
 const estates = [
-  { img: '#1B3A2D', imgLabel: 'Nuwara Eliya', region: 'Nuwara Eliya · 1,800m', name: 'Emerald Heights', desc: 'Our flagship estate. Victorian factory, six heritage suites, and the finest high-grown orthodox black tea in Sri Lanka.', tags: ['Factory Tour', 'Accommodation', 'Tea Tasting'] },
-  { img: '#2D5A3D', imgLabel: 'Ella Region', region: 'Ella · 1,200m', name: 'Ella Valley Estate', desc: "Nestled between the famous Nine Arches Bridge and Little Adam's Peak, with sweeping valley views and biodynamic cultivation practices.", tags: ['Estate Walk', 'Plucking', 'Photography'] },
+  { img: imgEmerald.src, imgLabel: 'Nuwara Eliya', region: 'Nuwara Eliya · 1,800m', name: 'Emerald Heights', desc: 'Our flagship estate. Victorian factory, six heritage suites, and the finest high-grown orthodox black tea in Sri Lanka.', tags: ['Factory Tour', 'Accommodation', 'Tea Tasting'] },
+  { img: imgElla.src, imgLabel: 'Ella Region', region: 'Ella · 1,200m', name: 'Ella Valley Estate', desc: "Nestled between the famous Nine Arches Bridge and Little Adam's Peak, with sweeping valley views and biodynamic cultivation practices.", tags: ['Estate Walk', 'Plucking', 'Photography'] },
 ];
 ---
 <BaseLayout title="Tea Estates · Emerald Heights" current="estates">
@@ -19,7 +21,7 @@ const estates = [
     <div class="two-col">
       {estates.map((e) => (
         <div class="estate-card">
-          <div class="estate-img" style={`background:${e.img};height:220px`}><span class="img-label">{e.imgLabel}</span></div>
+          <div class="estate-img" style={`background: url('${e.img}') center/cover; height:220px`}><span class="img-label">{e.imgLabel}</span></div>
           <div class="estate-body">
             <div class="estate-region">{e.region}</div>
             <div class="estate-name">{e.name}</div>

@@ -2,10 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Lightbox from '../components/islands/Lightbox.tsx';
 import heroImage from '../../Image/tea-plantation-2026-01-08-01-44-42-utc.webp';
+import imgEstatePhoto from '../../Image/sunlight-green-tea-tree-plant-camellia-sinensis-in-2026-04-01-06-21-03-utc.webp';
+
+import imgElla from '../../Image/ella-sri-lanka-jan-17-2017-selective-focus-of-2026-01-06-00-38-13-utc.webp';
+import imgBud from '../../Image/tea-plantation-2026-01-08-01-44-42-utc.webp';
+import imgFactory from '../../Image/old factory (1).webp';
+import imgService from '../../Image/varieties-of-tea-and-sugar-arrangement-2026-01-08-06-31-11-utc.webp';
+import imgWalk from '../../Image/tea-leaves-storage-on-the-plantation-sri-lanka-2026-01-06-10-45-16-utc.webp';
+import imgPluck from '../../Image/woman-smiling-while-harvesting-tea-leaves-in-field-2026-03-18-09-35-35-utc.webp';
+import imgSunset from '../../Image/estate overview.webp';
 
 const galleryPreview = [
-  'Panoramic View', 'Tea Bud', 'Rolling Machines', 'Tea Service',
-  'Estate Walk', 'Plucking', 'Sunset Valley',
+  { label: 'Panoramic View', img: imgElla },
+  { label: 'Tea Bud', img: imgBud },
+  { label: 'Rolling Machines', img: imgFactory },
+  { label: 'Tea Service', img: imgService },
+  { label: 'Estate Walk', img: imgWalk },
+  { label: 'Plucking', img: imgPluck },
+  { label: 'Sunset Valley', img: imgSunset },
 ];
 ---
 <BaseLayout title="Emerald Heights Tea Estate & Retreat" current="home">
@@ -45,7 +59,7 @@ const galleryPreview = [
     <div class="divider"></div>
     <div class="two-col">
       <div class="img-block" style="height:320px">
-        <span class="img-label">Estate Photography</span>
+        <img src={imgEstatePhoto.src} alt="Estate Photography" style="width:100%; height:100%; object-fit:cover;" />
       </div>
       <div>
         <p class="lead">Perched at 1,800 metres above sea level in the mist-veiled hills of Nuwara Eliya, Emerald Heights is more than a plantation — it is a living museum.</p>
@@ -95,9 +109,10 @@ const galleryPreview = [
     <h2 class="h2">The Heart of the Highlands.</h2>
     <div class="divider"></div>
     <div class="gallery-grid">
-      {galleryPreview.map((label) => (
-        <button class="gallery-cell" data-lightbox data-label={label}>
-          <span class="gallery-label">{label}</span>
+      {galleryPreview.map((item) => (
+        <button class="gallery-cell" data-lightbox data-label={item.label}>
+          <img src={item.img.src} alt={item.label} style="width:100%; height:100%; object-fit:cover; display:block;" />
+          <span class="gallery-label">{item.label}</span>
         </button>
       ))}
     </div>
