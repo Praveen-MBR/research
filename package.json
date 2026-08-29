@@ -1,0 +1,17 @@
+{
+  "name": "emerald-heights-astro",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Optimized (Astro / Islands Architecture) implementation of the Emerald Heights Tea Estate website — KIU University Core Web Vitals research prototype.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^6.4.6",
+    "@astrojs/preact": "^5.1.5",
+    "preact": "^10.29.2"
+  }
+}

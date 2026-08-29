@@ -1,0 +1,34 @@
+---
+// Navigation. In the original HTML this was JavaScript-driven (navigate()).
+// Here every item is a plain <a href> to a real static route.
+// The mobile menu uses a CSS-only checkbox toggle, so this component ships
+// ZERO JavaScript — pages with no islands are completely JS-free.
+const { current = 'home' } = Astro.props;
+
+const links = [
+  { href: '/',                label: 'Home',           key: 'home' },
+  { href: '/about',           label: 'Our Heritage',   key: 'about' },
+  { href: '/experiences',     label: 'Experiences',    key: 'experiences' },
+  { href: '/estates',         label: 'Tea Estates',    key: 'estates' },
+  { href: '/trails',          label: 'Tea Trails',     key: 'trails' },
+  { href: '/gallery',         label: 'Gallery',        key: 'gallery' },
+  { href: '/sustainability',  label: 'Sustainability', key: 'sustainability' },
+  { href: '/faq',             label: 'FAQ',            key: 'faq' },
+  { href: '/blog',            label: 'Blog',           key: 'blog' },
+];
+---
+
+<nav class="nav">
+  <input type="checkbox" id="navToggle" class="nav-toggle" aria-hidden="true" />
+  <a class="nav-logo" href="/">
+    Emerald Heights
+    <span>Tea Estate &amp; Retreat</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    {links.map((l) => (
+      <li><a href={l.href} class={current === l.key ? 'active' : ''}>{l.label}</a></li>
+    ))}
+    <li><a href="/contact" class="nav-cta">Book Your Stay</a></li>
+  </ul>
+  <label for="navToggle" class="nav-mobile-btn" aria-label="Toggle menu">☰</label>
+</nav>

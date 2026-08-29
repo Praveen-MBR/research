@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = [
+  { img: '#1B3A2D', imgLabel: 'Tea History', cat: 'History', title: "How Ceylon Tea Conquered the World's Tea Trade", excerpt: "From James Taylor's first planting in 1867 to 300 million kg exported annually — the remarkable story of how one island reshaped global tea culture.", meta: 'June 2026 · 8 min read' },
+  { img: '#2D5A3D', imgLabel: 'Tasting Guide', cat: 'Tasting Guide', title: 'The Five Grades of Ceylon Black Tea Explained', excerpt: "Orange Pekoe, BOP, Flowery — decode the terminology of orthodox Ceylon tea grading and understand what's actually in your cup.", meta: 'May 2026 · 6 min read' },
+  { img: '#3D6B4F', imgLabel: 'Estate Guide', cat: 'Travel', title: 'The Best Tea Estates to Visit in Sri Lanka in 2026', excerpt: 'A curated guide to six estates across the Hill Country — with honest advice on what to expect, best times to visit, and how to book.', meta: 'April 2026 · 10 min read' },
+  { img: '#4A7A5C', imgLabel: 'Sustainability', cat: 'Sustainability', title: 'Why Organic Certification Changed How We Farm', excerpt: 'In 2019, we made the decision to remove all synthetic inputs from Emerald Heights. This is what happened — to the soil, the flavour, and the workers.', meta: 'March 2026 · 7 min read' },
+  { img: '#2D5A3D', imgLabel: 'Culture', cat: 'History', title: 'The Tamil Estate Community: A Cultural Heritage', excerpt: 'The Tamil tea-plucking community has shaped the hills and culture of the Sri Lankan Highlands since the 1820s. Their heritage deserves to be told properly.', meta: 'February 2026 · 9 min read' },
+  { img: '#1B3A2D', imgLabel: 'Train Journey', cat: 'Travel', title: 'The Kandy–Ella Train: A Complete 2026 Guide', excerpt: 'Booking tips, best seat advice, what to pack, and every viewpoint between Kandy and Ella on what many consider the most scenic train route in Asia.', meta: 'January 2026 · 12 min read' },
+];
+---
+<BaseLayout title="Blog & Resources · Emerald Heights" current="blog">
+
+  <div class="page-hero">
+    <div class="breadcrumb">Home / <span>Blog & Resources</span></div>
+    <div class="eyebrow">Stories from the Estate</div>
+    <h2 class="h2">Tea Culture &<br />Heritage Writing.</h2>
+    <p class="lead lead-light">Guides, histories, and stories from the Emerald Heights tea country.</p>
+  </div>
+
+  <section class="section">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:32px;flex-wrap:wrap">
+      <input type="text" placeholder="Search articles..." style="border:1px solid rgba(27,58,45,0.2);padding:10px 16px;border-radius:2px;font-size:13px;font-family:'Inter',sans-serif;min-width:240px" />
+      <div class="filter-bar" style="margin-bottom:0">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">History</button>
+        <button class="filter-btn">Tasting Guide</button>
+        <button class="filter-btn">Sustainability</button>
+        <button class="filter-btn">Travel</button>
+      </div>
+    </div>
+
+    <div class="three-col">
+      {posts.map((p) => (
+        <div class="blog-card">
+          <div class="blog-img" style={`background:${p.img}`}><span class="img-label">{p.imgLabel}</span></div>
+          <div class="blog-body">
+            <div class="blog-cat">{p.cat}</div>
+            <div class="blog-title">{p.title}</div>
+            <div class="blog-excerpt">{p.excerpt}</div>
+            <div class="blog-meta">{p.meta}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</BaseLayout>

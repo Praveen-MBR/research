@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/islands/FaqAccordion.tsx';
+
+const categories = [
+  {
+    title: 'Booking Questions',
+    items: [
+      { q: 'How do I book an experience?', a: 'Use the inquiry bar at the top of any page or complete the Contact form. Select your preferred experience, number of guests, and date. Our team will confirm availability within 24 hours by email or phone.' },
+      { q: 'Can I book multiple experiences together?', a: 'Yes. We offer curated day-packages combining, for example, the Factory Masterclass in the morning with a Sunset Tea Tasting. Tell us your preferences and we will design a personalised itinerary.' },
+      { q: 'What is the cancellation policy?', a: 'Cancellations made 7+ days before your scheduled visit receive a full refund. Cancellations within 72 hours are eligible for a rescheduling credit. No-shows are non-refundable.' },
+      { q: 'Is there a minimum group size?', a: 'No minimum group size. Solo visitors are welcome on all tours. For private group bookings of 10 or more, contact us directly for exclusive rate packages.' },
+    ],
+  },
+  {
+    title: 'Travel Questions',
+    items: [
+      { q: 'How do I get to Emerald Heights from Colombo?', a: 'By road: approximately 4–5 hours via the A7 highway to Nuwara Eliya. By train: take the scenic Kandy–Nanu Oya route (the most scenic train journey in Asia), then a 30-minute taxi to the estate. Private transfers can be arranged on request.' },
+      { q: 'What is the best time of year to visit?', a: 'The estate is open year-round. December to April offers the clearest skies and coolest conditions. July to September is the main harvest season — the ideal time to witness plucking at its most active.' },
+      { q: 'Is parking available?', a: 'Yes, complimentary parking is available at the estate entrance for up to 40 vehicles. Larger coach groups should notify us in advance.' },
+    ],
+  },
+  {
+    title: 'Accommodation Questions',
+    items: [
+      { q: "What is included in a Planter's Bungalow stay?", a: 'All room rates include: full Ceylon breakfast, afternoon high tea, one guided estate walk, and complimentary access to the factory viewing gallery. Additional experiences are bookable separately.' },
+      { q: 'Is Wi-Fi available?', a: 'Wi-Fi is available in the Bungalow common areas. Mobile signal can be intermittent at high altitude — we recommend this as a feature, not a limitation.' },
+    ],
+  },
+  {
+    title: 'Tea Experience Questions',
+    items: [
+      { q: 'Do I need any prior knowledge of tea?', a: 'None whatsoever. All tours and tastings are designed for curious beginners as well as experienced tea enthusiasts. Our guides calibrate the depth of content to each group.' },
+      { q: 'Can I purchase tea directly from the estate?', a: 'Yes. Our estate shop stocks the full range of Emerald Heights single-estate teas, including exclusive reserve grades not available elsewhere. International shipping is also available.' },
+      { q: 'Are tours suitable for children?', a: 'Yes. The Estate Walk and Tea Tasting are family-friendly. Children under 12 receive a 50% discount. For factory tours, children should be at least 6 years old due to moving machinery.' },
+    ],
+  },
+];
+---
+<BaseLayout title="FAQ · Emerald Heights" current="faq">
+
+  <div class="page-hero">
+    <div class="breadcrumb">Home / <span>FAQ</span></div>
+    <div class="eyebrow">Help & Information</div>
+    <h2 class="h2">Frequently Asked<br />Questions.</h2>
+    <p class="lead lead-light">Everything you need to plan your Emerald Heights visit.</p>
+  </div>
+
+  <section class="section">
+    <span class="perf-badge" style="margin-bottom:32px;display:inline-block">🔬 INP Target — Accordion toggle, primary interaction benchmark</span>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start">
+
+      <!-- Static Q&A with one small accordion island -->
+      <div>
+        {categories.map((cat, ci) => (
+          <div style={ci < categories.length - 1 ? 'margin-bottom:36px' : ''}>
+            <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--green);font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold)">{cat.title}</div>
+            {cat.items.map((item) => (
+              <div class="faq-item">
+                <button class="faq-q">{item.q} <span class="faq-icon">▾</span></button>
+                <div class="faq-a">{item.a}</div>
+              </div>
+            ))}
+          </div>
+        ))}
+        <FaqAccordion client:visible />
+      </div>
+
+      <!-- Sticky sidebar -->
+      <div style="background:var(--green);border-radius:2px;padding:32px;position:sticky;top:80px">
+        <div class="eyebrow">Still Have Questions?</div>
+        <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ivory);font-weight:600;line-height:1.3;margin-bottom:12px">Speak with Our Concierge</div>
+        <p style="font-size:13px;color:var(--mist);line-height:1.7;margin-bottom:24px">Available Monday – Saturday, 8 AM – 6 PM (Sri Lanka Time).</p>
+        <a class="btn-gold" style="width:100%;margin-bottom:16px;text-align:center" href="/contact">Send an Enquiry</a>
+        <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--gold);font-size:16px">📞</span><span style="color:var(--mist);font-size:13px">+94 (52) 222-XXXX</span></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:10px"><span style="color:var(--gold);font-size:16px">✉️</span><span style="color:var(--mist);font-size:13px">hello@emeraldheights.lk</span></div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

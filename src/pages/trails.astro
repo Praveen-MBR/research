@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const trails = [
+  { name: 'The Classic Ceylon Circuit', meta: ['📅 7 days', '🏔 4 estates', '⭐ Signature Trail'], desc: 'Colombo → Kandy → Nuwara Eliya → Haputale → Ella → Colombo. A complete arc through Sri Lanka\u2019s tea highlands, spanning 600m to 1,800m altitude.' },
+  { name: 'The Hill Country Express', meta: ['📅 4 days', '🏔 3 estates', '🚂 Train journey'], desc: 'Arrive by the iconic Kandy–Ella train. Visit Nuwara Eliya and Haputale before finishing at Ella for the Nine Arches sunset.' },
+  { name: 'The Weekend Highland Retreat', meta: ['📅 2 days', '🏔 1 estate', '👨‍👩‍👧 Family'], desc: 'A self-contained Emerald Heights experience. Factory tour on Day 1, estate walk and tasting on Day 2. Perfect for families or first-time visitors.' },
+  { name: "The Photographer's Journey", meta: ['📅 5 days', '🏔 3 estates', '📷 Guided'], desc: "Guided by a local landscape photographer. Lipton's Seat at dawn, Ella sunrise viewpoint, and Nuwara Eliya golden-hour shoots across estate rows." },
+];
+
+const attractions = [
+  { icon: '🏛', name: 'Horton Plains', detail: "30 min drive · World's End viewpoint" },
+  { icon: '🌊', name: 'Gregory Lake', detail: '15 min drive · Boating & cycling' },
+  { icon: '🕌', name: 'Seetha Amman Temple', detail: '20 min drive · Cultural landmark' },
+  { icon: '🌸', name: 'Hakgala Garden', detail: '10 min drive · Botanical garden' },
+];
+---
+<BaseLayout title="Tea Trails · Emerald Heights" current="trails">
+
+  <div class="page-hero">
+    <div class="breadcrumb">Home / <span>Tea Trails</span></div>
+    <div class="eyebrow">Explore the Highlands</div>
+    <h2 class="h2">Curated Tea Trails<br />Through Sri Lanka.</h2>
+    <p class="lead lead-light">Multi-day routes through the island's most storied tea country.</p>
+  </div>
+
+  <section class="section">
+    <div class="two-col" style="gap:40px;align-items:start">
+      <div>
+        <div class="eyebrow">Interactive Map</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:24px;color:var(--green);font-weight:600;margin-bottom:24px">Destination Overview</h3>
+        <div class="map-placeholder">
+          <span style="position:absolute;top:16px;left:16px;font-size:10px;letter-spacing:2px;color:rgba(247,242,232,0.25);text-transform:uppercase">Interactive Map · Google Maps Embed</span>
+          <div class="map-pins">
+            <div class="map-pin"><div class="map-pin-dot"></div><div class="map-pin-label">Nuwara Eliya</div></div>
+            <div class="map-pin"><div class="map-pin-dot"></div><div class="map-pin-label">Ella</div></div>
+            <div class="map-pin"><div class="map-pin-dot"></div><div class="map-pin-label">Haputale</div></div>
+            <div class="map-pin"><div class="map-pin-dot"></div><div class="map-pin-label">Hatton</div></div>
+          </div>
+        </div>
+        <div style="margin-top:10px"><span class="perf-badge">🔬 INP Target — Google Maps embed + region filters</span></div>
+      </div>
+      <div>
+        <div class="eyebrow">Filter by Experience</div>
+        <div class="filter-bar" style="margin-bottom:28px">
+          <button class="filter-btn active">All Trails</button>
+          <button class="filter-btn">2 Days</button>
+          <button class="filter-btn">4–5 Days</button>
+          <button class="filter-btn">1 Week</button>
+          <button class="filter-btn">Family</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          {trails.map((t) => (
+            <div class="trail-card">
+              <div class="trail-name">{t.name}</div>
+              <div class="trail-meta">
+                {t.meta.map((m) => <div class="trail-meta-item">{m}</div>)}
+              </div>
+              <div class="trail-desc">{t.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nearby Attractions -->
+  <section class="section-cream">
+    <div class="eyebrow">Around the Estate</div>
+    <h2 class="h2">Nearby Attractions.</h2>
+    <div class="divider"></div>
+    <div class="four-col">
+      {attractions.map((a) => (
+        <div class="card" style="text-align:center">
+          <div style="font-size:32px;margin-bottom:12px">{a.icon}</div>
+          <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--green);font-weight:600;margin-bottom:6px">{a.name}</div>
+          <div style="font-size:12px;color:var(--mist)">{a.detail}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</BaseLayout>

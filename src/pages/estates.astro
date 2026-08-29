@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const estates = [
+  { img: '#1B3A2D', imgLabel: 'Nuwara Eliya', region: 'Nuwara Eliya · 1,800m', name: 'Emerald Heights', desc: 'Our flagship estate. Victorian factory, six heritage suites, and the finest high-grown orthodox black tea in Sri Lanka.', tags: ['Factory Tour', 'Accommodation', 'Tea Tasting'] },
+  { img: '#2D5A3D', imgLabel: 'Ella Region', region: 'Ella · 1,200m', name: 'Ella Valley Estate', desc: "Nestled between the famous Nine Arches Bridge and Little Adam's Peak, with sweeping valley views and biodynamic cultivation practices.", tags: ['Estate Walk', 'Plucking', 'Photography'] },
+];
+---
+<BaseLayout title="Tea Estates · Emerald Heights" current="estates">
+
+  <div class="page-hero">
+    <div class="breadcrumb">Home / <span>Tea Estates</span></div>
+    <div class="eyebrow">Our Network</div>
+    <h2 class="h2">Partner Estates Across<br />the Highlands.</h2>
+    <p class="lead lead-light">From Nuwara Eliya to Haputale — each estate a unique expression of Sri Lankan terroir.</p>
+  </div>
+
+  <section class="section" style="padding-top:32px">
+    <div class="two-col">
+      {estates.map((e) => (
+        <div class="estate-card">
+          <div class="estate-img" style={`background:${e.img};height:220px`}><span class="img-label">{e.imgLabel}</span></div>
+          <div class="estate-body">
+            <div class="estate-region">{e.region}</div>
+            <div class="estate-name">{e.name}</div>
+            <div class="estate-desc">{e.desc}</div>
+            <div class="estate-tags">
+              {e.tags.map((t) => <span class="estate-tag">{t}</span>)}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</BaseLayout>

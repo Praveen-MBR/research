@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lightbox from '../components/islands/Lightbox.tsx';
+import heroImage from '../../Image/tea-plantation-2026-01-08-01-44-42-utc.webp';
+
+const galleryPreview = [
+  'Panoramic View', 'Tea Bud', 'Rolling Machines', 'Tea Service',
+  'Estate Walk', 'Plucking', 'Sunset Valley',
+];
+---
+<BaseLayout title="Emerald Heights Tea Estate & Retreat" current="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Nuwara Eliya · Est. 1867</div>
+      <h1 class="hero-h1">Discover the<br /><em>Soul of Ceylon.</em></h1>
+      <p class="hero-sub">An immersive journey into the heritage, craftsmanship, and serenity of Sri Lanka's finest high-grown tea estates.</p>
+      <div class="hero-btns">
+        <a class="btn-gold" href="/experiences">Explore Our Tours</a>
+        <a class="btn-outline" href="/gallery">▶ Watch the Film</a>
+      </div>
+      <div style="margin-top:14px"><span class="perf-badge">🔬 LCP Target — Hero background image</span></div>
+    </div>
+    <div class="hero-img">
+      <img src={heroImage.src} alt="Tea plantation at Emerald Heights" loading="eager" decoding="async" />
+    </div>
+  </section>
+
+  <!-- Inquiry Bar -->
+  <div class="inquiry-bar">
+    <span class="inquiry-label">Start Your Journey:</span>
+    <select><option>Select Experience</option><option>Factory Tour</option><option>Tea Tasting</option><option>Masterclass</option><option>Bungalow Stay</option></select>
+    <select><option>Guests</option><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select>
+    <input type="date" />
+    <a class="btn-gold" style="padding:10px 22px" href="/contact">Check Availability</a>
+    <span class="perf-badge" style="margin-left:8px">🔬 INP Target — Interactive island</span>
+  </div>
+
+  <!-- Our Story -->
+  <section class="section">
+    <div class="eyebrow">Our Heritage</div>
+    <h2 class="h2">A Legacy Steeping<br />Since 1867.</h2>
+    <div class="divider"></div>
+    <div class="two-col">
+      <div class="img-block" style="height:320px">
+        <span class="img-label">Estate Photography</span>
+      </div>
+      <div>
+        <p class="lead">Perched at 1,800 metres above sea level in the mist-veiled hills of Nuwara Eliya, Emerald Heights is more than a plantation — it is a living museum.</p>
+        <p style="font-size:14px;line-height:1.8;color:var(--body);margin-top:16px;font-weight:300">From the delicate "two leaves and a bud" hand-plucking tradition to our century-old sustainable factory, we invite you to experience the lifecycle of the world's most beloved beverage.</p>
+        <div class="stat-row">
+          <div><div class="stat-num">157</div><div class="stat-label">Years of Heritage</div></div>
+          <div><div class="stat-num">1,800m</div><div class="stat-label">Altitude</div></div>
+          <div><div class="stat-num">340ac</div><div class="stat-label">Estate Area</div></div>
+        </div>
+        <div style="margin-top:24px"><a class="btn-outline-dark" href="/about">Read Our Story →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section class="section-dark">
+    <div class="eyebrow">What We Offer</div>
+    <h2 class="h2 h2-light">Signature Experiences</h2>
+    <div class="divider"></div>
+    <p class="lead lead-light">Three pathways into the heart of the Highlands.</p>
+    <div class="exp-grid-home">
+      <a class="exp-card-home" href="/experiences">
+        <div class="exp-num">01</div>
+        <div class="exp-title">The Factory Masterclass</div>
+        <div class="exp-desc">Witness the transformation of green leaf to black gold. Follow the scent of withering leaves through rolling, fermentation, and firing.</div>
+        <div class="exp-link">Learn More →</div>
+      </a>
+      <a class="exp-card-home" href="/experiences">
+        <div class="exp-num">02</div>
+        <div class="exp-title">Sunset Tea Tasting</div>
+        <div class="exp-desc">Identify the citrus, honey, and floral notes that define Nuwara Eliya under the guidance of our resident tea sommelier.</div>
+        <div class="exp-link">Learn More →</div>
+      </a>
+      <a class="exp-card-home" href="/experiences">
+        <div class="exp-num">03</div>
+        <div class="exp-title">The Planter's Bungalow</div>
+        <div class="exp-desc">Wake up to panoramic views of the "Golden Valley." Our 19th-century colonial retreat blends timeless elegance with modern comfort.</div>
+        <div class="exp-link">View Rooms →</div>
+      </a>
+    </div>
+    <div style="margin-top:14px"><span class="perf-badge perf-badge-light">🔬 CLS Target — Three-column card layout</span></div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="section-cream">
+    <div class="eyebrow">Captured Moments</div>
+    <h2 class="h2">The Heart of the Highlands.</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      {galleryPreview.map((label) => (
+        <button class="gallery-cell" data-lightbox data-label={label}>
+          <span class="gallery-label">{label}</span>
+        </button>
+      ))}
+    </div>
+    <div style="margin-top:20px"><a class="btn-outline-dark" href="/gallery">View Full Gallery →</a></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--ivory)">
+    <div style="text-align:center">
+      <div class="eyebrow">Guest Voices</div>
+      <h2 class="h2">What Our Guests Say</h2>
+      <div class="divider" style="margin:18px auto 40px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="testi-card">
+        <div class="testi-quote">"An unforgettable escape. The factory tour was eye-opening, and the tea tasting was like a wine masterclass. We left with a completely new appreciation for Ceylon tea."</div>
+        <div class="testi-author"><strong>Sarah J.</strong><span>United Kingdom · May 2026</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"The most serene landscape I have ever seen. Emerald Heights captures the true essence of Sri Lankan hospitality — every detail was thoughtful and impeccable."</div>
+        <div class="testi-author"><strong>David R.</strong><span>Australia · March 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background:var(--gold);padding:60px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:var(--green);font-weight:700;margin-bottom:8px">Ready to Experience Ceylon Tea?</h2>
+      <p style="font-size:14px;color:rgba(27,58,45,0.7)">Book your stay at Emerald Heights and discover a heritage unlike any other.</p>
+    </div>
+    <a class="btn-gold" style="background:var(--green);color:var(--ivory)" href="/contact">Book Your Stay →</a>
+  </section>
+
+  {/* Island: hydrates only when the browser is idle */}
+  <Lightbox client:idle />
+</BaseLayout>
