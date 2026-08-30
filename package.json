@@ -10,8 +10,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.6",
     "@astrojs/preact": "^5.1.5",
-    "preact": "^10.29.2"
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^6.4.6",
+    "preact": "^10.29.2",
+    "tailwindcss": "^4.3.3"
   }
 }

@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Lightbox from '../components/islands/Lightbox.tsx';
+import HomeInquiryBar from '../components/islands/HomeInquiryBar.tsx';
 import heroImage from '../../Image/tea-plantation-2026-01-08-01-44-42-utc.webp';
 import imgEstatePhoto from '../../Image/sunlight-green-tea-tree-plant-camellia-sinensis-in-2026-04-01-06-21-03-utc.webp';
 
@@ -38,19 +40,12 @@ const galleryPreview = [
       <div style="margin-top:14px"><span class="perf-badge">🔬 LCP Target — Hero background image</span></div>
     </div>
     <div class="hero-img">
-      <img src={heroImage.src} alt="Tea plantation at Emerald Heights" loading="eager" decoding="async" />
+      <Image src={heroImage} alt="Tea plantation at Emerald Heights" fetchpriority="high" loading="eager" decoding="async" />
     </div>
   </section>
 
   <!-- Inquiry Bar -->
-  <div class="inquiry-bar">
-    <span class="inquiry-label">Start Your Journey:</span>
-    <select><option>Select Experience</option><option>Factory Tour</option><option>Tea Tasting</option><option>Masterclass</option><option>Bungalow Stay</option></select>
-    <select><option>Guests</option><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select>
-    <input type="date" />
-    <a class="btn-gold" style="padding:10px 22px" href="/contact">Check Availability</a>
-    <span class="perf-badge" style="margin-left:8px">🔬 INP Target — Interactive island</span>
-  </div>
+  <HomeInquiryBar client:visible />
 
   <!-- Our Story -->
   <section class="section">
@@ -59,7 +54,7 @@ const galleryPreview = [
     <div class="divider"></div>
     <div class="two-col">
       <div class="img-block" style="height:320px">
-        <img src={imgEstatePhoto.src} alt="Estate Photography" style="width:100%; height:100%; object-fit:cover;" />
+        <Image src={imgEstatePhoto} alt="Estate Photography" style="width:100%; height:100%; object-fit:cover;" />
       </div>
       <div>
         <p class="lead">Perched at 1,800 metres above sea level in the mist-veiled hills of Nuwara Eliya, Emerald Heights is more than a plantation — it is a living museum.</p>
@@ -111,7 +106,7 @@ const galleryPreview = [
     <div class="gallery-grid">
       {galleryPreview.map((item) => (
         <button class="gallery-cell" data-lightbox data-label={item.label}>
-          <img src={item.img.src} alt={item.label} style="width:100%; height:100%; object-fit:cover; display:block;" />
+          <Image src={item.img} alt={item.label} style="width:100%; height:100%; object-fit:cover; display:block;" />
           <span class="gallery-label">{item.label}</span>
         </button>
       ))}

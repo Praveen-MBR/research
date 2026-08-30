@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryFilter from '../components/islands/CategoryFilter.tsx';
 import Lightbox from '../components/islands/Lightbox.tsx';
@@ -51,7 +52,7 @@ const cells = [
     <div id="galleryGrid" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:180px 180px 180px 180px;gap:4px;margin-top:24px">
       {cells.map((c) => (
         <button class="gallery-cell" data-cat={c.cat} data-lightbox data-label={c.label} data-image={c.image.src} style={c.style}>
-          <img src={c.image.src} alt={c.label} loading="lazy" decoding="async" />
+          <Image src={c.image} alt={c.label} loading="lazy" decoding="async" />
           <span class="gallery-label">{c.label}</span>
         </button>
       ))}

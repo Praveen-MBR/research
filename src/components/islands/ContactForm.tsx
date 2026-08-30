@@ -31,7 +31,7 @@ export default function ContactForm() {
     setMsg(null);
     
     try {
-      const response = await fetch("https://formsubmit.co/ajax/praveenmnaujaya5@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/praveenmanujaya5@gmail.com", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
