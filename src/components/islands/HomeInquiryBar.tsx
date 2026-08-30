@@ -4,6 +4,8 @@ import { useState } from 'preact/hooks';
 type Msg = { type: 'error' | 'success'; text: string } | null;
 
 export default function HomeInquiryBar() {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [experience, setExperience] = useState('');
   const [guests, setGuests] = useState('');
   const [date, setDate] = useState('');
@@ -11,7 +13,7 @@ export default function HomeInquiryBar() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const submit = async () => {
-    if (!experience || !guests || !date || experience === 'Select Experience' || guests === 'Guests') {
+    if (!name || !phone || !experience || !guests || !date || experience === 'Select Experience' || guests === 'Guests') {
       setMsg({ type: 'error', text: '⚠ Please fill in all fields.' });
       return;
     }
@@ -28,6 +30,8 @@ export default function HomeInquiryBar() {
         },
         body: JSON.stringify({
           Form: 'Home Page Quick Inquiry',
+          Name: name,
+          Phone: phone,
           Experience: experience,
           Guests: guests,
           Date: date,
@@ -37,8 +41,10 @@ export default function HomeInquiryBar() {
       if (response.ok) {
         setMsg({
           type: 'success',
-          text: `✓ Thank you! Availability checked. We will contact you soon.`,
+          text: `✓ Thank you ${name}! Availability checked. We will contact you soon.`,
         });
+        setName('');
+        setPhone('');
         setExperience('');
         setGuests('');
         setDate('');
@@ -67,6 +73,8 @@ export default function HomeInquiryBar() {
   return (
     <div class="inquiry-bar">
       <span class="inquiry-label">Start Your Journey:</span>
+      <input type="text" placeholder="Your Name" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
+      <input type="tel" placeholder="Phone Number" value={phone} onInput={(e) => setPhone((e.target as HTMLInputElement).value)} />
       <select value={experience} onChange={(e) => setExperience((e.target as HTMLSelectElement).value)}>
         <option value="">Select Experience</option>
         <option>Factory Tour</option>

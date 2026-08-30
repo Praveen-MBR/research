@@ -90,7 +90,7 @@
 /* ─── INQUIRY BAR ─── */
 .inquiry-bar{background:var(--ivory);border-top:3px solid var(--gold);padding:22px 48px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 24px rgba(27,58,45,0.08)}
 .inquiry-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--green);font-weight:600;white-space:nowrap;margin-right:6px}
-.inquiry-bar select,.inquiry-bar input[type="date"]{border:1px solid rgba(27,58,45,0.18);padding:10px 14px;border-radius:2px;font-size:13px;background:#fff;color:var(--charcoal);font-family:'Inter',sans-serif;min-width:150px}
+.inquiry-bar select,.inquiry-bar input{border:1px solid rgba(27,58,45,0.18);padding:10px 14px;border-radius:2px;font-size:13px;background:#fff;color:var(--charcoal);font-family:'Inter',sans-serif;min-width:150px}
 
 /* ─── STATS ─── */
 .stat-row{display:flex;gap:40px;margin-top:32px;padding-top:28px;border-top:1px solid rgba(27,58,45,0.1)}
