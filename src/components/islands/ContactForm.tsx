@@ -27,6 +27,12 @@ export default function ContactForm() {
       return;
     }
     
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setMsg({ type: 'error', text: '⚠ Please enter a valid email address.' });
+      return;
+    }
+    
     setIsSubmitting(true);
     setMsg(null);
     

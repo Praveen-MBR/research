@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FaqAccordion from '../components/islands/FaqAccordion.tsx';
 
 const categories = [
   {
     title: 'Booking Questions',
     items: [
-      { q: 'How do I book an experience?', a: 'Use the inquiry bar at the top of any page or complete the Contact form. Select your preferred experience, number of guests, and date. Our team will confirm availability within 24 hours by email or phone.' },
+      { q: 'How do I book an experience?', a: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.' },
       { q: 'Can I book multiple experiences together?', a: 'Yes. We offer curated day-packages combining, for example, the Factory Masterclass in the morning with a Sunset Tea Tasting. Tell us your preferences and we will design a personalised itinerary.' },
       { q: 'What is the cancellation policy?', a: 'Cancellations made 7+ days before your scheduled visit receive a full refund. Cancellations within 72 hours are eligible for a rescheduling credit. No-shows are non-refundable.' },
       { q: 'Is there a minimum group size?', a: 'No minimum group size. Solo visitors are welcome on all tours. For private group bookings of 10 or more, contact us directly for exclusive rate packages.' },
@@ -33,7 +32,6 @@ const categories = [
       { q: 'Do I need any prior knowledge of tea?', a: 'None whatsoever. All tours and tastings are designed for curious beginners as well as experienced tea enthusiasts. Our guides calibrate the depth of content to each group.' },
       { q: 'Can I purchase tea directly from the estate?', a: 'Yes. Our estate shop stocks the full range of Emerald Heights single-estate teas, including exclusive reserve grades not available elsewhere. International shipping is also available.' },
       { q: 'Are tours suitable for children?', a: 'Yes. The Estate Walk and Tea Tasting are family-friendly. Children under 12 receive a 50% discount. For factory tours, children should be at least 6 years old due to moving machinery.' },
-      { q: 'Lorem ipsum dolor sit amet?', a: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.' },
     ],
   },
 ];
@@ -57,14 +55,13 @@ const categories = [
           <div style={ci < categories.length - 1 ? 'margin-bottom:36px' : ''}>
             <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--green);font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold)">{cat.title}</div>
             {cat.items.map((item) => (
-              <div class="faq-item">
-                <button class="faq-q">{item.q} <span class="faq-icon">▾</span></button>
+              <details class="faq-item" name="faq">
+                <summary class="faq-q">{item.q} <span class="faq-icon">▾</span></summary>
                 <div class="faq-a">{item.a}</div>
-              </div>
+              </details>
             ))}
           </div>
         ))}
-        <FaqAccordion client:visible />
       </div>
 
       <!-- Sticky sidebar -->

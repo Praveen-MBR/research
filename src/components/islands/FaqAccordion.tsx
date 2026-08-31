@@ -14,8 +14,7 @@ export default function FaqAccordion() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = ref.current?.parentElement;
-    if (!root) return;
+    const root = document;
 
     const onClick = (e: Event) => {
       const btn = (e.target as HTMLElement).closest('.faq-q') as HTMLElement | null;

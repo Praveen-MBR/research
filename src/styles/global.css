@@ -129,12 +129,13 @@
 
 /* ─── FAQ ─── */
 .faq-item{border-bottom:1px solid rgba(27,58,45,0.1)}
-.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 0;font-size:14px;font-family:'Inter',sans-serif;color:var(--green);font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 0;font-size:14px;font-family:'Inter',sans-serif;color:var(--green);font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}
+.faq-q::-webkit-details-marker {display:none;}
 .faq-q:hover{color:var(--gold)}
 .faq-icon{font-size:18px;color:var(--gold);transition:transform .25s}
-.faq-q.open .faq-icon{transform:rotate(180deg)}
+details[open] .faq-icon{transform:rotate(180deg)}
 .faq-a{display:none;padding:0 0 18px;font-size:13px;color:var(--body);line-height:1.7}
-.faq-a.visible{display:block}
+details[open] .faq-a{display:block}
 
 /* ─── CONTACT FORM ─── */
 .form-row{margin-bottom:16px}
